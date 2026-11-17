@@ -1,0 +1,29 @@
+# Dependencies and generated builds
+node_modules/
+dist/
+out/
+linux-unpacked/
+*.AppImage
+*.AppImage.blockmap
+builder-debug.yml
+builder-effective-config.yaml
+
+# Build caches and temporary files
+.cache/
+npm-cache/
+electron-cache/
+builder-cache/
+tmp/
+*.log
+
+# Local secrets (keep example configuration shareable)
+.env
+.env.*
+!.env.example
+
+# Application exports can contain personal information
+applications-*.csv
+
+# Operating-system metadata
+.DS_Store
+Thumbs.db
