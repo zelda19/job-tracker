@@ -1,0 +1,5 @@
+- Top: "Follow-ups due today" box (hidden when empty)
+- Below: add-application form (company, role, date applied, follow-up date, notes)
+- Below: list of application cards
+- Card shows: company, role, status dropdown, "X days ago", follow-up date
+- Overdue or due-today cards get a highlighted border

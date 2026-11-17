@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job Application Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#dashboard">Skip to dashboard</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Sidebar">
+      <a class="brand" href="#dashboard" aria-label="Jobtrack dashboard">
+        <span class="brand-mark" aria-hidden="true">JT</span>
+        <span class="brand-name">Jobtrack</span>
+      </a>
+      <p class="sidebar-caption">WORKSPACE</p>
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <a class="nav-link" href="#dashboard"><span class="nav-icon" aria-hidden="true">▦</span>Dashboard</a>
+        <a class="nav-link" href="#applications"><span class="nav-icon" aria-hidden="true">▤</span>Applications</a>
+        <a class="nav-link" href="#add-application"><span class="nav-icon" aria-hidden="true">＋</span>Add application</a>
+        <a class="nav-link" href="#spreadsheet"><span class="nav-icon" aria-hidden="true">⇅</span>Spreadsheet</a>
+        <a class="nav-link" href="#insights"><span class="nav-icon" aria-hidden="true">▥</span>Insights</a>
+      </nav>
+      <p class="sidebar-note"><span class="status-dot" aria-hidden="true"></span>Saved on this device</p>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">YOUR NEXT CHAPTER</p>
+          <h1>Job application dashboard</h1>
+          <p class="topbar-description">Keep your opportunities organized. Make your next move count.</p>
+        </div>
+        <a class="button-link" href="#add-application">＋ Add application</a>
+      </header>
+
+      <main class="dashboard-grid">
+        <section id="dashboard" class="summary-panel" aria-labelledby="dashboard-title">
+          <div class="section-heading">
+            <h2 id="dashboard-title">Your search at a glance</h2>
+            <span class="section-caption">Every application is a step forward</span>
+          </div>
+          <div id="stats" class="stats"></div>
+        </section>
+
+        <section id="spreadsheet" class="panel spreadsheet-panel" aria-labelledby="spreadsheet-title">
+          <div class="section-heading">
+            <h2 id="spreadsheet-title">Spreadsheet</h2>
+            <span class="section-caption">Bring your data with you</span>
+          </div>
+          <div class="sheet-actions">
+            <button id="export-btn" type="button">Export CSV</button>
+            <label class="import-label">Import CSV <input id="import-input" type="file" accept=".csv"></label>
+          </div>
+        </section>
+
+        <section id="applications" class="panel applications-panel" aria-labelledby="applications-title">
+          <div class="section-heading">
+            <div>
+              <h2 id="applications-title">All applications</h2>
+              <p class="section-caption">Track each opportunity from applied to offer.</p>
+            </div>
+            <a class="text-link" href="#add-application">＋ New application</a>
+          </div>
+          <div id="app-list" class="application-board"></div>
+        </section>
+
+        <section id="insights" class="panel analytics-panel" aria-labelledby="insights-title">
+          <div class="section-heading">
+            <h2 id="insights-title">Application insights</h2>
+            <span class="section-caption">Updated as you go</span>
+          </div>
+          <div class="overview">
+            <div>
+              <table class="stage-table" aria-label="Application counts by stage">
+                <thead>
+                  <tr><th scope="col">Stage</th><th scope="col">Count</th></tr>
+                </thead>
+                <tbody id="stage-body"></tbody>
+              </table>
+              <p class="extra">Offer rate <strong id="offer-rate">0%</strong></p>
+            </div>
+            <div class="chart-box">
+              <h3>Applications by status</h3>
+              <div id="chart" class="chart"></div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="right-rail" aria-label="Follow-ups and application form">
+          <section id="due-section" class="panel followups-panel" aria-labelledby="due-title" hidden>
+            <div class="section-heading">
+              <h2 id="due-title">Follow-ups due</h2>
+              <span class="section-caption">Today &amp; overdue</span>
+            </div>
+            <div id="due-list"></div>
+          </section>
+          <section id="add-application" class="panel add-panel" aria-labelledby="add-title">
+            <div class="section-heading">
+              <h2 id="add-title">Add application</h2>
+            </div>
+            <form id="app-form">
+              <label>Company <input name="company" required></label>
+              <label>Role <input name="role" required></label>
+              <label>Date applied <input name="dateApplied" type="date" required></label>
+              <label>Follow-up date <input name="followUpDate" type="date" required></label>
+              <label>Notes <textarea name="notes" rows="3"></textarea></label>
+              <button type="submit">Add application</button>
+            </form>
+          </section>
+        </aside>
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

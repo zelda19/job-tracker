@@ -1,0 +1,5 @@
+- Three files: index.html, style.css, app.js
+- No framework, no backend, no build step
+- app.js sections: storage (load/save), dates (daysSince, isDue), render, event handlers
+- State: one array `applications` in memory, synced to localStorage on every change
+- Flow: user action -> update array -> save() -> render()
