@@ -1,5 +1,5 @@
 # Job Tracker
-![imagalt]()
+![imagalt]
 A local job application dashboard built with plain HTML, CSS, and JavaScript,
 with an Electron wrapper for Linux desktop use. Track applications, update
 their status, see follow-ups due, and import or export records as CSV.
