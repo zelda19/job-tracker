@@ -27,7 +27,7 @@ Edit these files for UI and behavior changes:
 | `package.json` | Version, commands, and packaging configuration |
 | `scripts/` | External-drive AppImage build script |
 | `tests/` | Electron wrapper test |
-| `docs/` | Requirements, data schema, and packaging notes |
+| `docs/` | Follow-up rules, data schema, and packaging notes |
 
 Use Node.js 22.12 or newer and npm for the desktop tooling. From the project
 folder, run:

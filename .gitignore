@@ -24,6 +24,9 @@ tmp/
 # Application exports can contain personal information
 applications-*.csv
 
+# Local design/planning tool state
+.impeccable/
+
 # Operating-system metadata
 .DS_Store
 Thumbs.db
