@@ -1,49 +1,48 @@
 # Job Tracker
+<p align="center">
+  <img src="https://img.shields.io/badge/HTML-markup-E34F26?logo=html5&logoColor=white">
+  <img src="https://img.shields.io/badge/CSS-styling-1572B6?logo=css3&logoColor=white">
+  <img src="https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black">
+  <img src="https://img.shields.io/badge/Electron-desktop%20wrapper-47848F?logo=electron&logoColor=white">
+  <img src="https://img.shields.io/badge/platform-Linux-FCC624?logo=linux&logoColor=black">
+</p>
+
 ![imagalt](https://github.com/zelda19/job-tracker/blob/main/assets/jobtracker.png)
 
-A local job application dashboard built with plain HTML, CSS, and JavaScript,
-with an Electron wrapper for Linux desktop use. Track applications, update
-their status, see follow-ups due, and import or export records as CSV.
+I built this as a local job application dashboard using plain HTML, CSS, and JavaScript, with an Electron wrapper so I can run it as a Linux desktop app. It tracks applications, lets me update their status, shows follow-ups that are due, and can import or export records as CSV.
 
 ## Browser preview
 
-Open `index.html` in a modern browser. No dependency installation or server
-is required. Save your source changes and refresh the page to preview them.
+Just open `index.html` in a modern browser — no install or server needed. Save your changes and refresh to see them.
 
-The interface includes application counts, a status board, application
-insights, and a form for adding company, role, dates, and notes. Follow-up
-dates default to seven days after applying.
+The interface shows application counts, a status board, some application insights, and a form for adding company, role, dates, and notes. Follow-up dates default to seven days after applying.
 
 ## Development and tests
 
-Edit these files for UI and behavior changes:
+Here's what each file is responsible for:
 
 | File | Responsibility |
 | --- | --- |
 | `index.html` | Page structure and forms |
 | `style.css` | Layout, colors, and responsive styling |
-| `app.js` | Application behavior, local storage, and CSV handling |
+| `app.js` | App behavior, local storage, and CSV handling |
 | `electron-main.cjs` | Desktop window and renderer isolation |
-| `package.json` | Version, commands, and packaging configuration |
+| `package.json` | Version, commands, and packaging config |
 | `scripts/` | External-drive AppImage build script |
 | `tests/` | Electron wrapper test |
 | `docs/` | Follow-up rules, data schema, and packaging notes |
 
-Use Node.js 22.12 or newer and npm for the desktop tooling. From the project
-folder, run:
+You'll need Node.js 22.12 or newer and npm for the desktop tooling. From the project folder, run:
 
 ```bash
 npm test
 ```
 
-The test checks the Electron window configuration and local page loading
-using a stub of Electron's native API. It does not test the full dashboard;
-manually check application actions, persistence, and CSV import/export too.
+This only checks the Electron window configuration and local page loading using a stub of Electron's native API — it doesn't test the full dashboard. I still manually check application actions, persistence, and CSV import/export myself.
 
 ## Build the Linux AppImage
 
-The current build script is specific to the developer's Linux setup. It
-requires Bash and the GamesAme external drive mounted at:
+Heads up: my current build script is specific to my own Linux setup. It needs Bash and my GamesAme external drive mounted at:
 
 ```text
 /run/media/ame/GamesAme
@@ -55,56 +54,30 @@ From the project folder, run:
 npm run dist
 ```
 
-The script installs pinned Electron and electron-builder versions under
-`apps/job-tracker` on that drive. Dependencies, download caches, and temporary
-build files stay there to save internal disk space. Internet access is
-required to download dependencies and build tools when not already cached.
+This installs pinned Electron and electron-builder versions under `apps/job-tracker` on that drive. I keep dependencies, download caches, and temporary build files there to save space on my internal disk. You'll need internet access to download dependencies and build tools if they're not already cached.
 
-The Linux x86-64 AppImage and unpacked build are generated in the drive's
-`apps` folder. With version `1.0.0`, launch the AppImage with:
+The Linux x86-64 AppImage and unpacked build land in the drive's `apps` folder. For version `1.0.0`, launch it with:
 
 ```bash
 /run/media/ame/GamesAme/apps/Jobtrack-1.0.0-x86_64.AppImage
 ```
 
-If FUSE is unavailable, append `--appimage-extract-and-run`. Do not disable
-the sandbox. Other computers must adapt the drive path in
-`scripts/build-appimage.sh`; Windows and macOS packaging is not configured.
+If FUSE isn't available, add `--appimage-extract-and-run`. Don't disable the sandbox. If you're on a different machine, you'll need to adjust the drive path in `scripts/build-appimage.sh` — Windows and macOS packaging isn't set up yet.
 
-After the build has installed Electron, preview the current source in a
-desktop window from the project folder with:
+Once the build has installed Electron, I can preview the current source in a desktop window from the project folder with:
 
 ```bash
 /run/media/ame/GamesAme/apps/job-tracker/node_modules/.bin/electron .
 ```
 
-Close and reopen the window after editing; live reload is not configured.
-Source changes do not update an existing AppImage until you rebuild it.
-Bump `version` in `package.json` for a new release filename; rebuilding the
-same version can replace the existing build.
+Close and reopen the window after editing — live reload isn't set up, so source changes won't show in an existing AppImage until I rebuild it. I bump `version` in `package.json` for a new release filename; rebuilding the same version can overwrite the existing build.
 
-See [AppImage notes](docs/appimage.md) for more details.
+See [AppImage notes](docs/appimage.md) for more.
 
 ## Data, backups, and privacy
 
-- Records are saved in `localStorage`, with no backend or cloud sync.
-- Browser and Electron records are separate. Desktop records live in the
-  user's home-folder application data, not on the external drive or inside
-  the AppImage.
-- Export CSV regularly and before changing browser profiles or updating the
-  app. Clearing site/app data can remove saved records.
-- To move records from browser to desktop, export CSV in the browser and
-  import it in Electron. Import replaces existing records after confirmation.
-- Core functionality is local, but Google Fonts makes external network
-  requests when available. System fallback fonts are used offline.
-
-## Repository hygiene
-
-Keep source, tests, documentation, and `package-lock.json` in Git. Build
-outputs, caches, dependencies, `.env` files, and default-named application
-CSV exports are excluded by `.gitignore`.
-
-Review `git status` before committing. Renamed exports and other personal
-files are not automatically protected, and ignore rules do not remove files
-already tracked by Git. Share AppImages through releases rather than
-committing them into the source repository.
+- Records are saved in `localStorage` — no backend or cloud sync.
+- Browser and Electron records are kept separate. Desktop records live in my home-folder app data, not on the external drive or inside the AppImage.
+- I export CSV regularly and before changing browser profiles or updating the app, since clearing site/app data can wipe saved records.
+- To move records from browser to desktop, I export CSV in the browser and import it in Electron. Import replaces existing records after confirmation.
+- Core functionality is local, but Google Fonts makes external network requests when available. System fallback fonts kick in offline.
