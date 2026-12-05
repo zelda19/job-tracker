@@ -13,7 +13,7 @@ I built this as a local job application dashboard using plain HTML, CSS, and Jav
 
 ## Browser preview
 
-Just open `index.html` in a modern browser — no install or server needed. Save your changes and refresh to see them.
+Just open `index.html` in a modern browser no install or server needed. Save your changes and refresh to see them.
 
 The interface shows application counts, a status board, some application insights, and a form for adding company, role, dates, and notes. Follow-up dates default to seven days after applying.
 
@@ -38,7 +38,7 @@ You'll need Node.js 22.12 or newer and npm for the desktop tooling. From the pro
 npm test
 ```
 
-This only checks the Electron window configuration and local page loading using a stub of Electron's native API — it doesn't test the full dashboard. I still manually check application actions, persistence, and CSV import/export myself.
+This only checks the Electron window configuration and local page loading using a stub of Electron's native API it doesn't test the full dashboard. I still manually check application actions, persistence, and CSV import/export myself.
 
 ## Build the Linux AppImage
 
@@ -62,7 +62,7 @@ The Linux x86-64 AppImage and unpacked build land in the drive's `apps` folder. 
 /run/media/ame/GamesAme/apps/Jobtrack-1.0.0-x86_64.AppImage
 ```
 
-If FUSE isn't available, add `--appimage-extract-and-run`. Don't disable the sandbox. If you're on a different machine, you'll need to adjust the drive path in `scripts/build-appimage.sh` — Windows and macOS packaging isn't set up yet.
+If FUSE isn't available, add `--appimage-extract-and-run`. Don't disable the sandbox. If you're on a different machine, you'll need to adjust the drive path in `scripts/build-appimage.sh` Windows and macOS packaging isn't set up yet.
 
 Once the build has installed Electron, I can preview the current source in a desktop window from the project folder with:
 
@@ -70,13 +70,13 @@ Once the build has installed Electron, I can preview the current source in a des
 /run/media/ame/GamesAme/apps/job-tracker/node_modules/.bin/electron .
 ```
 
-Close and reopen the window after editing — live reload isn't set up, so source changes won't show in an existing AppImage until I rebuild it. I bump `version` in `package.json` for a new release filename; rebuilding the same version can overwrite the existing build.
+Close and reopen the window after editing  live reload isn't set up, so source changes won't show in an existing AppImage until I rebuild it. I bump `version` in `package.json` for a new release filename; rebuilding the same version can overwrite the existing build.
 
 See [AppImage notes](docs/appimage.md) for more.
 
 ## Data, backups, and privacy
 
-- Records are saved in `localStorage` — no backend or cloud sync.
+- Records are saved in `localStorage` no backend or cloud sync.
 - Browser and Electron records are kept separate. Desktop records live in my home-folder app data, not on the external drive or inside the AppImage.
 - I export CSV regularly and before changing browser profiles or updating the app, since clearing site/app data can wipe saved records.
 - To move records from browser to desktop, I export CSV in the browser and import it in Electron. Import replaces existing records after confirmation.
